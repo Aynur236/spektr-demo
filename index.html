@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SPEKTR Carwash, Казань: концепт сайта (демо)</title>
+<meta name="description" content="Демо-концепт сайта автомойки самообслуживания. Не официальный сайт.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  ДЕМО: макет для знакомства, не официальный сайт <span data-bind="brand"></span><span class="demo-long">. Тарифы условные, уточняйте у владельца</span>.
+  <a data-href="realSite" target="_blank" rel="noopener">Instagram @<span data-bind="instagram"></span></a>
+</div>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="На главный экран">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="logo-text"><b data-bind="brandShort"></b><small data-bind="brandSub">Detailing</small></span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#how">Как пользоваться</a>
+    <a href="#services">Что есть</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#bonus">Бонусы</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#contacts">Как доехать</a>
+  </nav>
+  <div class="top-cta">
+    <a class="btn btn-ghost btn-sm" data-href="ig" target="_blank" rel="noopener">Instagram</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Светлая тема" title="Сменить тему">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="hero" aria-label="Главный экран">
+  <img class="hero-video" src="media/hero.jpg" alt="Жёлтый BMW на посту мойки в крытом паркинге">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-title">
+    <p class="kicker" data-bind="hero.kicker"></p>
+    <h1 data-bind="hero.title"></h1>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-sub" data-bind="hero.sub"></p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#how">Как пользоваться</a>
+      <a class="btn btn-ghost" href="#calc">Сколько выйдет мойка</a>
+    </div>
+    <p class="hero-addr"><span data-bind="city"></span>, <span data-bind="address"></span> · <span data-bind="hours"></span></p>
+  </div>
+  </section>
+
+<section class="trust" aria-label="Коротко о нас">
+  <ul id="trust"></ul>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Что есть на мойке</p>
+      <h2 data-bind="servicesTitle">Кузов, защита и уход в одном боксе</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="more-wrap"><button class="btn btn-line" id="moreBtn" type="button">Показать ещё</button></div>
+  </div>
+</section>
+
+<section class="section" id="modes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">10 режимов на терминале</p>
+      <h2>Платите только за то, что включили</h2>
+    </div>
+    <ul class="modes" id="modes-list"></ul>
+    <p class="muted small" style="margin-top:18px" data-bind="modesNote"></p>
+  </div>
+</section>
+
+<section class="section calc" id="calc">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Калькулятор</p>
+      <h2>Сколько выйдет мойка</h2>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-form">
+        <fieldset>
+          <legend>1. Сколько минут мойки (вода, пена, воск, осмос)</legend>
+          <div class="rng"><input type="range" id="minWash" min="0" max="30" step="1" value="10" aria-label="Минут мойки"><output id="minWashOut">10 мин</output></div>
+          <div class="seg" id="presets"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Тариф за минуту</legend>
+          <div class="rng"><input type="range" id="rate" min="10" max="40" step="1" value="20" aria-label="Тариф, рублей в минуту"><output id="rateOut">20 ₽/мин</output></div>
+          <p class="muted small" id="rateNote"></p>
+        </fieldset>
+        <fieldset>
+          <legend>3. Пылесос (25 ₽ в минуту по их посту)</legend>
+          <div class="rng"><input type="range" id="minVac" min="0" max="15" step="1" value="0" aria-label="Минут пылесоса"><output id="minVacOut">0 мин</output></div>
+        </fieldset>
+      </div>
+      <aside class="calc-sum" aria-live="polite">
+        <p class="muted small">Ориентировочно</p>
+        <p class="sum" id="sum">0 ₽</p>
+        <ul class="sum-list" id="sumList"></ul>
+        <div class="sum-hint" id="sumHint"></div>
+        <a class="btn btn-gold btn-block" data-href="route" target="_blank" rel="noopener">Проложить маршрут</a>
+        <p class="muted small">Тариф за минуту в демо условный: реальные цены стоят на терминале. Пылесос 25 ₽/мин взят из их поста.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Как пользоваться</p>
+      <h2>Заехали, выбрали режим, помыли</h2>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="brands" aria-label="Режимы мойки">
+  <div class="marquee"><div class="marquee-track" id="brands"></div></div>
+</section>
+
+<section class="section school" id="bonus">
+  <div class="wrap school-grid">
+    <div class="school-card">
+      <p class="eyebrow" data-bind="school.eyebrow"></p>
+      <h2 data-bind="school.title"></h2>
+      <p data-bind="school.text"></p>
+      <ul class="ticks" id="schoolPoints"></ul>
+      <a class="btn btn-gold" data-href="ig" target="_blank" rel="noopener" data-bind="school.btn"></a>
+    </div>
+    <div class="school-side">
+      <div class="big-num" data-bind="school.big"></div>
+      <p data-bind="school.side"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="head">
+      <p class="eyebrow">Вопросы</p>
+      <h2>Что спрашивают чаще всего</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="section contacts" id="contacts">
+  <div class="wrap contacts-grid">
+    <div>
+      <p class="eyebrow">Контакты</p>
+      <h2><span data-bind="city"></span>, <span data-bind="address"></span></h2>
+      <p class="muted" data-bind="hours"></p>
+            <div class="contact-btns">
+        <a class="btn btn-gold" data-href="route" target="_blank" rel="noopener">Маршрут</a>
+        <a class="btn btn-ghost" data-href="ig" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="map" id="map"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Демо-концепт сайта для <span data-bind="brand"></span>. Не официальный сайт: тарифы условные, формы на сайте нет, ничего никуда не отправляется.</p>
+</footer>
+
+<div class="mbar" aria-label="Быстрые действия">
+  <a class="btn btn-gold" href="#calc" id="mbarCalc">Посчитать</a>
+  <a class="btn btn-ghost" data-href="route" target="_blank" rel="noopener">Маршрут</a>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
